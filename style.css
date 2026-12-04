@@ -1,0 +1,527 @@
+﻿:root {
+  color-scheme: light;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  --page: #e8f3fa;
+  --ink: #162e40;
+  --muted: #465e70;
+  --accent: #405581;
+  --accent-hover: #35486f;
+  --focus: #506799;
+  --line: #bec9dd;
+  --glass: rgb(247 249 255 / 78%);
+  --panel: #f0f3fa;
+  --panel-glass: rgb(240 243 250 / 94%);
+  --field: #f8f9fd;
+  --field-line: #9daac5;
+  --surface-edge: #dce3f0;
+  --selected: #e8edf8;
+  --selected-line: #a4b2d0;
+  --error: #8e3b46;
+  --shadow: 0 14px 36px rgb(28 69 98 / 9%);
+  scroll-padding-block-start: 12rem;
+}
+
+/* Registered colors let the gradient fade between temperatures. */
+@property --sky-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f9e9d4;
+}
+
+@property --sky-horizon {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #cae7f2;
+}
+
+@property --sky-floor {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f5f9fc;
+}
+
+@property --card-glow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f3fbff;
+}
+
+@property --card-base {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #c8e5f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --sky-glow: #efedf7;
+  --sky-horizon: #dce5f4;
+  --sky-floor: #eef1f8;
+  --card-tint: #dce6f6;
+  --night-tint: #273450;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 6%, var(--sky-glow), transparent 50%),
+    radial-gradient(ellipse at 92% 20%, var(--sky-horizon), transparent 66%),
+    linear-gradient(160deg, var(--sky-horizon), var(--sky-floor)) var(--page);
+  color: var(--ink);
+  transition:
+    --sky-glow 650ms ease,
+    --sky-horizon 650ms ease,
+    --sky-floor 650ms ease;
+}
+
+body[data-temperature="cold"] {
+  --sky-glow: #e5ecf9;
+  --sky-horizon: #cedcf1;
+  --card-tint: #d1def3;
+  --night-tint: #263852;
+}
+
+body[data-temperature="warm"] {
+  --sky-glow: #f5ede6;
+  --sky-horizon: #ecdcd4;
+  --card-tint: #efdfd6;
+  --night-tint: #3a3047;
+}
+
+/* Keep the night sky dark across the page, with a temperature tint near the top. */
+body[data-time="night"] {
+  --ink: #e3e8f4;
+  --muted: #b7c2d8;
+  --accent: #465981;
+  --accent-hover: #50658e;
+  --focus: #adbee8;
+  --line: #46536e;
+  --glass: rgb(38 48 70 / 89%);
+  --panel: #242f46;
+  --panel-glass: rgb(36 47 70 / 94%);
+  --field: #1b253a;
+  --field-line: #667593;
+  --surface-edge: #384663;
+  --selected: #303e5a;
+  --selected-line: #697b9e;
+  --error: #ffc0c7;
+  --sky-glow: var(--night-tint);
+  --sky-horizon: #162137;
+  --sky-floor: #10192b;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.weather-app {
+  width: min(1060px, calc(100% - 32px));
+  margin-inline: auto;
+  padding-block: clamp(24px, 5vw, 56px) 48px;
+}
+
+.search-panel h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  line-height: 1.25;
+}
+
+/* Keep the title and search together while results scroll beneath them. */
+.search-panel {
+  position: sticky;
+  inset-block-start: 8px;
+  z-index: 2;
+  padding: 10px clamp(10px, 2vw, 18px);
+  border: 1px solid var(--surface-edge);
+  border-radius: 17px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+@supports (backdrop-filter: blur(14px)) {
+  .search-panel {
+    background: var(--panel-glass);
+    backdrop-filter: blur(14px);
+  }
+}
+
+.search-form label {
+  display: block;
+  margin-block-end: 5px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.search-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.search-controls input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--ink);
+}
+
+.search-controls input::placeholder {
+  color: var(--muted);
+}
+
+.search-button {
+  min-height: 44px;
+  padding-inline: clamp(10px, 3vw, 23px);
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.search-button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.search-message {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.search-message:empty {
+  margin: 0;
+}
+
+.search-message[data-kind="error"] {
+  color: var(--error);
+}
+
+/* Place details sit directly below the name so similar results can be scanned. */
+.city-results {
+  display: grid;
+  gap: 6px;
+}
+
+.city-results:not(:empty) {
+  margin-block-start: 10px;
+}
+
+.city-option {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--glass);
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+
+.city-option:hover:not(:disabled),
+.recent-city:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--selected);
+}
+
+.city-option-name {
+  font-weight: 700;
+}
+
+.city-option-detail {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.city-option,
+.recent-city,
+.location-block {
+  overflow-wrap: anywhere;
+}
+
+.recent-cities {
+  margin-block-start: 12px;
+}
+
+.recent-cities h2 {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.recent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.recent-city {
+  min-height: 36px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.83rem;
+}
+
+/* The unit button and cache note stay in the card flow, even with long text. */
+.weather-content {
+  display: grid;
+  gap: 22px;
+  margin-block-start: 18px;
+}
+
+.current-card {
+  --card-glow: color-mix(in srgb, white 78%, var(--card-tint));
+  --card-base: var(--card-tint);
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--surface-edge);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at top left, var(--card-glow), transparent 66%),
+    linear-gradient(135deg, var(--card-glow), var(--card-base));
+  color: #17364b;
+  box-shadow: var(--shadow);
+  transition:
+    --card-glow 650ms ease,
+    --card-base 650ms ease;
+}
+
+.current-card[data-time="night"] {
+  --card-glow: var(--night-tint);
+  --card-base: #19253d;
+  color: #f3f8ff;
+}
+
+.current-card[data-time="night"] :focus-visible {
+  outline-color: var(--focus);
+}
+
+.current-topline,
+.current-weather-row,
+.current-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.current-weather-row,
+.current-footer {
+  justify-content: flex-start;
+}
+
+.eyebrow,
+.location-detail,
+.apparent-temperature,
+.condition-label,
+.data-note {
+  margin: 0;
+}
+
+.eyebrow,
+.location-detail,
+.apparent-temperature,
+.data-note {
+  font-size: 0.85rem;
+}
+
+.location-block h2 {
+  margin: 1px 0;
+  font-size: clamp(1.45rem, 4vw, 2rem);
+}
+
+.weather-symbol {
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.current-symbol {
+  inline-size: clamp(58px, 10vw, 86px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 47%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 22%);
+  font-size: clamp(2.15rem, 6vw, 3.25rem);
+}
+
+.current-temperature {
+  margin: 0;
+  font-size: clamp(2.65rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.apparent-temperature {
+  margin-block-start: 3px;
+}
+
+.condition-label {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 19%);
+  font-weight: 600;
+}
+
+.weather-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+}
+
+.weather-details div {
+  display: flex;
+  gap: 6px;
+}
+
+.weather-details dt,
+.weather-details dd {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.weather-details dd {
+  font-weight: 700;
+}
+
+.unit-toggle {
+  min-height: 38px;
+  padding-inline: 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.unit-toggle:hover,
+.unit-toggle[aria-pressed="true"] {
+  background: rgb(255 255 255 / 26%);
+}
+
+/* Each daily card keeps the same reading order and lets long labels wrap. */
+.forecast-section {
+  min-width: 0;
+}
+
+.forecast-section h2 {
+  margin: 0 0 9px;
+  font-size: 1.25rem;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(4px, 1.2vw, 12px);
+}
+
+.forecast-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 11px 3px;
+  border: 1px solid var(--surface-edge);
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.forecast-card:first-child {
+  border-color: var(--selected-line);
+  background: var(--selected);
+}
+
+.forecast-day,
+.forecast-condition,
+.forecast-temperatures,
+.forecast-rain {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.forecast-day {
+  font-weight: 700;
+}
+
+.forecast-symbol {
+  min-height: 30px;
+  font-size: 1.6rem;
+}
+
+.forecast-condition,
+.forecast-low,
+.forecast-rain {
+  color: var(--muted);
+}
+
+.forecast-temperatures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 6px;
+  font-weight: 700;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (width < 600px) {
+  .forecast-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .forecast-card {
+    grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    padding: 10px;
+  }
+
+  .forecast-symbol {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .forecast-condition {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .current-card {
+    transition: none;
+  }
+}

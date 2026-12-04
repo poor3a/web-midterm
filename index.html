@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e8f3fa" />
+    <title>هوای شهر من</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="weather-app">
+      <header class="search-panel">
+        <h1>هوای شهر من</h1>
+        <form class="search-form" id="search-form" role="search" novalidate>
+          <label for="city-input">نام شهر</label>
+          <div class="search-controls">
+            <input id="city-input" name="city" type="search" placeholder="مثلاً تبریز یا Tabriz" autocomplete="off" aria-describedby="search-message" />
+            <button class="search-button" id="search-button" type="submit">
+              <span>جست‌وجو</span>
+            </button>
+          </div>
+        </form>
+
+        <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
+      </header>
+      <section class="search-extras" aria-label="انتخاب شهر">
+        <div class="city-results" id="city-results" aria-label="نتایج جست‌وجو"></div>
+        <div class="recent-cities" id="recent-cities" hidden>
+          <h2>شهرهای اخیر</h2>
+          <div class="recent-list" id="recent-list"></div>
+        </div>
+      </section>
+
+      <section class="weather-content" id="weather-content" hidden>
+        <article class="current-card" id="current-card" data-time="day" aria-labelledby="city-name">
+          <div class="current-topline">
+            <div class="location-block">
+              <p class="eyebrow current-eyebrow">هوای فعلی</p>
+              <h2 id="city-name" tabindex="-1"></h2>
+              <p class="location-detail" id="location-detail"></p>
+            </div>
+            <span class="weather-symbol current-symbol" id="current-symbol" aria-hidden="true"></span>
+          </div>
+
+          <div class="current-weather-row">
+            <div class="temperature-block">
+              <p class="current-temperature"><bdi id="current-temperature" dir="ltr"></bdi></p>
+              <p class="apparent-temperature">دمای احساسی <bdi id="apparent-temperature" dir="ltr"></bdi></p>
+            </div>
+            <p class="condition-label" id="current-condition"></p>
+          </div>
+
+          <dl class="weather-details">
+            <div>
+              <dt>رطوبت</dt>
+              <dd id="current-humidity"></dd>
+            </div>
+            <div>
+              <dt>سرعت باد</dt>
+              <dd id="current-wind"></dd>
+            </div>
+          </dl>
+          <div class="current-footer">
+            <button class="unit-toggle" id="unit-toggle" type="button" aria-pressed="false">فارنهایت</button>
+            <p class="data-note" id="data-note" hidden></p>
+          </div>
+        </article>
+
+        <section class="forecast-section" aria-labelledby="forecast-heading">
+          <h2 id="forecast-heading">پیش‌بینی هفته</h2>
+          <div class="forecast-grid" id="forecast-grid"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
